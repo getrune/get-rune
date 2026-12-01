@@ -18,6 +18,18 @@ Workers connect out to the server over HTTPS, so they need no open ports and can
 
 The server and workers run on Linux, amd64 or arm64.
 
+On a Linux machine with Docker and a domain name pointing at it:
+
+```bash
+curl -fsSL https://github.com/stuart-haas/get-rune/releases/latest/download/install.sh | sudo bash
+```
+
+The installer asks for the domain, checks the machine, writes the secrets to `/opt/rune/.env`, starts Rune with Postgres and Caddy for HTTPS, and prints the link for creating the first account. It can also install Rune as a systemd service instead. Run it again to upgrade. To answer without being asked: `RUNE_YES=1 RUNE_DOMAIN=rune.example.com`.
+
+A domain of `localhost` or `*.localhost` installs in **test mode**, for development and trying Rune out. Only that machine can reach it, and Caddy signs its own certificate, which the installer says how to trust. **Never use test mode in production.**
+
+The installer does the steps below. To do them yourself:
+
 ### With Docker
 
 You need a machine with Docker and a domain name pointing at it.
@@ -51,7 +63,7 @@ docker compose pull && docker compose up -d
 curl -fsSL https://github.com/stuart-haas/get-rune/releases/latest/download/install-server.sh | sudo DATABASE_URL=postgres://… PUBLIC_URL=https://rune.example.com bash
 ```
 
-Run it again to upgrade; `RUNE_VERSION=0.1.0` picks a release. It keeps the configuration it wrote the first time, in `/etc/rune/server.env`.
+Run it again to upgrade; `RUNE_VERSION=0.1.1` picks a release. It keeps the configuration it wrote the first time, in `/etc/rune/server.env`.
 
 ## Connect a worker
 
