@@ -51,7 +51,7 @@ docker compose pull && docker compose up -d
 curl -fsSL https://github.com/stuart-haas/get-rune/releases/latest/download/install-server.sh | sudo DATABASE_URL=postgres://… PUBLIC_URL=https://rune.example.com bash
 ```
 
-Run it again to upgrade; `RUNE_VERSION=2.8.0` picks a release. It keeps the configuration it wrote the first time, in `/etc/rune/server.env`.
+Run it again to upgrade; `RUNE_VERSION=0.1.0` picks a release. It keeps the configuration it wrote the first time, in `/etc/rune/server.env`.
 
 ## Connect a worker
 
