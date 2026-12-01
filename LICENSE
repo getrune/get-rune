@@ -1,0 +1,73 @@
+Rune License
+
+Copyright (c) 2026 Stuart Haas. All rights reserved.
+
+This license covers Rune as released at https://github.com/stuart-haas/get-rune
+and as the image ghcr.io/stuart-haas/rune: its binaries, images, scripts and
+documentation (together, "the Software"). By installing or using the Software
+you agree to these terms.
+
+1. Grant
+
+   You may download, install, run and use the Software, free of charge, for any
+   purpose, including in your business and for your customers' work, on as many
+   machines as you like.
+
+   You may make copies of the Software for your own installation, backup and
+   internal distribution, for example to your own workers or a private registry
+   or mirror.
+
+2. Restrictions
+
+   You may not:
+
+   a. sell, rent, lease or sublicense the Software, or offer it to others as a
+      hosted or managed service whose main value is the Software;
+   b. distribute the Software to anyone outside your organization, except by
+      pointing them to the official releases above;
+   c. modify the Software, or decompile, disassemble or reverse engineer it,
+      except to the extent the law where you are allows this despite this term;
+   d. remove or change any copyright, license or other notice in the Software;
+   e. work around any technical limitation or license check in the Software.
+
+3. Third-party components
+
+   The Software includes open-source components. Each is licensed to you under
+   its own license, listed in THIRD_PARTY_NOTICES.txt in each release and in
+   /app/notices in the image. Nothing in this license limits your rights under
+   those licenses.
+
+4. Ownership
+
+   The Software is licensed, not sold. The licensor keeps all rights, title and
+   interest in it that this license does not expressly grant to you.
+
+5. Feedback
+
+   If you send suggestions or feedback, the licensor may use them without any
+   obligation to you.
+
+6. Future versions
+
+   Later versions of the Software may come with different terms, including paid
+   terms for some features. A version you have already received stays under the
+   license it came with.
+
+7. Termination
+
+   This license ends automatically if you break its terms. You must then stop
+   using the Software and delete your copies.
+
+8. No warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+9. Limitation of liability
+
+   IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OF OR OTHER DEALINGS IN
+   THE SOFTWARE. THE SOFTWARE RUNS COMMANDS ON YOUR MACHINES AS YOU CONFIGURE
+   IT; YOU ARE RESPONSIBLE FOR WHAT IT RUNS AND FOR KEEPING BACKUPS.
