@@ -4,9 +4,12 @@
 
 This repository holds Rune's releases. Rune is free to use under the [Rune license](LICENSE); its source is not public.
 
-- [Releases](https://github.com/stuart-haas/get-rune/releases): the server, the `rune` binary, and the files to install them
-- Image: `ghcr.io/stuart-haas/rune`
-- [Issues](https://github.com/stuart-haas/get-rune/issues): bugs and questions
+**Rune is not released yet.** Its first release is on the way. To hear when it is out, watch this repository for releases. The commands below work from that release on.
+
+- [Website and docs](https://getrune.github.io/get-rune/)
+- [Releases](https://github.com/getrune/get-rune/releases): the server, the `rune` binary, and the files to install them
+- Image: `ghcr.io/getrune/rune`
+- [Issues](https://github.com/getrune/get-rune/issues): bugs and questions
 
 ## What it does
 
@@ -21,7 +24,7 @@ The server and workers run on Linux, amd64 or arm64.
 On a Linux machine with Docker and a domain name pointing at it:
 
 ```bash
-curl -fsSL https://github.com/stuart-haas/get-rune/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://github.com/getrune/get-rune/releases/latest/download/install.sh | sudo bash
 ```
 
 The installer asks for the domain, checks the machine, writes the secrets to `/opt/rune/.env`, starts Rune with Postgres and Caddy for HTTPS, and prints the link for creating the first account. It can also install Rune as a systemd service instead. Run it again to upgrade. To answer without being asked: `RUNE_YES=1 RUNE_DOMAIN=rune.example.com`.
@@ -36,7 +39,7 @@ You need a machine with Docker and a domain name pointing at it.
 
 ```bash
 mkdir rune && cd rune
-for f in compose.yaml Caddyfile env.example; do curl -fsSLO "https://github.com/stuart-haas/get-rune/releases/latest/download/$f"; done
+for f in compose.yaml Caddyfile env.example; do curl -fsSLO "https://github.com/getrune/get-rune/releases/latest/download/$f"; done
 mv env.example .env
 ```
 
@@ -60,7 +63,7 @@ docker compose pull && docker compose up -d
 `install-server.sh` installs a release as a systemd service. It needs an empty Postgres database and an HTTPS proxy in front that does not buffer responses.
 
 ```bash
-curl -fsSL https://github.com/stuart-haas/get-rune/releases/latest/download/install-server.sh | sudo DATABASE_URL=postgres://… PUBLIC_URL=https://rune.example.com bash
+curl -fsSL https://github.com/getrune/get-rune/releases/latest/download/install-server.sh | sudo DATABASE_URL=postgres://… PUBLIC_URL=https://rune.example.com bash
 ```
 
 Run it again to upgrade; `RUNE_VERSION=0.1.1` picks a release. It keeps the configuration it wrote the first time, in `/etc/rune/server.env`.
@@ -85,7 +88,7 @@ rune help
 Each release has `SHA256SUMS`. In the folder you downloaded to:
 
 ```bash
-curl -fsSLO https://github.com/stuart-haas/get-rune/releases/latest/download/SHA256SUMS
+curl -fsSLO https://github.com/getrune/get-rune/releases/latest/download/SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS
 ```
 
