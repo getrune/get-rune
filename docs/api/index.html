@@ -1,0 +1,2657 @@
+<!DOCTYPE html><html lang="en" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The API · rune</title><meta name="description" content="Every endpoint of the server's HTTP API: what it does, who may call it, the query parameters it reads and the JSON it takes. Made from the server's code."><meta property="og:title" content="The API · rune"><meta property="og:description" content="Every endpoint of the server's HTTP API: what it does, who may call it, the query parameters it reads and the JSON it takes. Made from the server's code."><meta property="og:type" content="website"><meta property="og:image" content="https://getrune.github.io/get-rune/og/docs-api.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f8f6f2"><link rel="icon" href="/get-rune/favicon.svg" type="image/svg+xml"><link rel="icon" href="/get-rune/favicon.png" type="image/png"><script>
+        if (localStorage.getItem("docs-theme") === "basalt") document.documentElement.removeAttribute("data-theme");
+      </script><script>document.documentElement.classList.add("will-reveal");</script><link rel="stylesheet" href="/get-rune/_astro/Base.BMJJSUe4.css"><link rel="stylesheet" href="/get-rune/_astro/_..BEUjiX2U.css"></head><body class="min-h-dvh flex flex-col"><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn btn-primary">Skip to content</a><aside class="early" aria-label="Not released yet" data-astro-cid-wxbj3y45><div class="shell row" data-astro-cid-wxbj3y45><span class="tag" data-astro-cid-wxbj3y45>Coming soon</span><span class="text" data-astro-cid-wxbj3y45>rune is not released yet. Its first release is on the way.</span><a href="https://github.com/getrune/get-rune" data-astro-cid-wxbj3y45>Follow it on GitHub <span aria-hidden="true" data-astro-cid-wxbj3y45>→</span></a></div></aside><header class="nav" data-astro-cid-wpvy4v7s><div class="shell nav-row" data-astro-cid-wpvy4v7s><a href="/get-rune/" class="wordmark" aria-label="rune home" data-astro-cid-wpvy4v7s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter" class="w-6 h-6 text-[var(--accent)]" aria-hidden="true"><path d="M7 7L12 2L22 12L12 22L2 12Z" pathLength="1"></path><path d="M12 2V22" pathLength="1"></path><path d="M6 8L18 8" pathLength="1"></path><path d="M6 16L18 16" pathLength="1"></path></svg><span data-astro-cid-wpvy4v7s>RUNE</span></a><div class="end" data-astro-cid-wpvy4v7s><nav aria-label="Main" class="links" data-astro-cid-wpvy4v7s><a href="/get-rune/features" data-astro-cid-wpvy4v7s>Features</a><a href="/get-rune/examples" data-astro-cid-wpvy4v7s>Examples</a><a href="/get-rune/why" data-astro-cid-wpvy4v7s>Why rune</a><a href="/get-rune/editions" data-astro-cid-wpvy4v7s>Editions</a><a href="/get-rune/docs/getting-started" aria-current="page" data-astro-cid-wpvy4v7s>Docs</a><a href="https://github.com/getrune/get-rune/releases" class="gh" data-astro-cid-wpvy4v7s>Releases</a></nav><button type="button" class="theme" data-theme-toggle aria-label="Switch between light and dark" title="Switch between light and dark" data-astro-cid-wpvy4v7s><svg class="to-dark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-astro-cid-wpvy4v7s><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" data-astro-cid-wpvy4v7s></path></svg><svg class="to-light" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-astro-cid-wpvy4v7s><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" data-astro-cid-wpvy4v7s><circle cx="8" cy="8" r="3" data-astro-cid-wpvy4v7s></circle><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" data-astro-cid-wpvy4v7s></path></g></svg></button><a href="/get-rune/docs/install" class="btn btn-primary nav-cta" data-install data-astro-cid-wpvy4v7s>Install</a><details class="mobile" data-astro-cid-wpvy4v7s><summary aria-label="Menu" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s></span><span data-astro-cid-wpvy4v7s></span></summary><div class="sheet" data-astro-cid-wpvy4v7s><a href="/get-rune/features" data-astro-cid-wpvy4v7s>Features</a><a href="/get-rune/examples" data-astro-cid-wpvy4v7s>Examples</a><a href="/get-rune/why" data-astro-cid-wpvy4v7s>Why rune</a><a href="/get-rune/editions" data-astro-cid-wpvy4v7s>Editions</a><a href="/get-rune/docs/getting-started" data-astro-cid-wpvy4v7s>Docs</a><a href="https://github.com/getrune/get-rune/releases" data-astro-cid-wpvy4v7s>Releases</a><a href="/get-rune/docs/install" class="btn btn-primary" data-install data-astro-cid-wpvy4v7s>Install</a></div></details></div></div></header><script type="module">document.querySelector(`[data-theme-toggle]`)?.addEventListener(`click`,()=>{let e=document.documentElement,t=e.dataset.theme===`paper`;t?e.removeAttribute(`data-theme`):e.dataset.theme=`paper`,localStorage.setItem(`docs-theme`,t?`basalt`:`paper`)});</script><main id="main" class="flex-1"><div class="shell docs" data-astro-cid-ccykbmgk><aside class="side" aria-label="Docs" data-astro-cid-ccykbmgk><div class="docs-nav" data-astro-cid-wk4lxtzo><details data-section="start" data-astro-cid-wk4lxtzo><summary data-astro-cid-wk4lxtzo><span class="eyebrow" data-astro-cid-wk4lxtzo>Getting started</span><span class="count" data-astro-cid-wk4lxtzo>5</span></summary><ul data-astro-cid-wk4lxtzo><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/getting-started" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>1</span>Overview</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/install" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>2</span>Install the server</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/run-the-server" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>3</span>Run the server</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/agents" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>4</span>Connect a worker</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/first-task" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>5</span>Your first task</a></li></ul></details><details data-section="run" data-astro-cid-wk4lxtzo><summary data-astro-cid-wk4lxtzo><span class="eyebrow" data-astro-cid-wk4lxtzo>Run work</span><span class="count" data-astro-cid-wk4lxtzo>6</span></summary><ul data-astro-cid-wk4lxtzo><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/workflows" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Workflows and schedules</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/repositories" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Repositories</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/triggers" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Triggers and CI</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/environments" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Environments and approvals</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/files" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Files and caches</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/insights" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Trends, tests and output</a></li></ul></details><details data-section="actions" data-astro-cid-wk4lxtzo><summary data-astro-cid-wk4lxtzo><span class="eyebrow" data-astro-cid-wk4lxtzo>Write actions</span><span class="count" data-astro-cid-wk4lxtzo>7</span></summary><ul data-astro-cid-wk4lxtzo><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/actions" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Actions</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/sdk" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Helpers</a></li><li class="child" data-astro-cid-wk4lxtzo><a href="/get-rune/docs/helpers-python" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>–</span>Python</a></li><li class="child" data-astro-cid-wk4lxtzo><a href="/get-rune/docs/helpers-node" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>–</span>JavaScript and TypeScript</a></li><li class="child" data-astro-cid-wk4lxtzo><a href="/get-rune/docs/helpers-go" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>–</span>Go</a></li><li class="child" data-astro-cid-wk4lxtzo><a href="/get-rune/docs/helpers-bash" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>–</span>Bash</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/kinds" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Kinds and resources</a></li></ul></details><details data-section="manage" data-astro-cid-wk4lxtzo><summary data-astro-cid-wk4lxtzo><span class="eyebrow" data-astro-cid-wk4lxtzo>Manage</span><span class="count" data-astro-cid-wk4lxtzo>5</span></summary><ul data-astro-cid-wk4lxtzo><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/dashboards" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Dashboards and reports</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/variables" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Variables and secrets</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/projects" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Projects and roles</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/import-export" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Import and export</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/alerts" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Alerts and metrics</a></li></ul></details><details open data-section="reference" data-astro-cid-wk4lxtzo><summary data-astro-cid-wk4lxtzo><span class="eyebrow" data-astro-cid-wk4lxtzo>Reference</span><span class="count" data-astro-cid-wk4lxtzo>3</span></summary><ul data-astro-cid-wk4lxtzo><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/how-it-works" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>How it works</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/command-line" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>The command line</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/api" aria-current="page" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>API</a></li></ul></details><details data-section="examples" data-astro-cid-wk4lxtzo><summary data-astro-cid-wk4lxtzo><span class="eyebrow" data-astro-cid-wk4lxtzo>Examples</span><span class="count" data-astro-cid-wk4lxtzo>10</span></summary><ul data-astro-cid-wk4lxtzo><li class="sub" data-astro-cid-wk4lxtzo>Checks</li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/dns" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>DNS checks</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/certificates" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Certificate checks</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/services" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Services</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/backups" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Backups</a></li><li class="sub" data-astro-cid-wk4lxtzo>Changes</li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/deploys" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Deploys</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/migrations" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Plan, approve, apply migrations</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/fleet" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Fleet</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/dns-records" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>DNS records as resources</a></li><li class="sub" data-astro-cid-wk4lxtzo>Builds</li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/test-matrix" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Tests on every version</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/ci" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Rune&#39;s own CI</a></li></ul></details></div><div class="side-foot" data-astro-cid-ccykbmgk><a href="https://github.com/getrune/get-rune/releases" data-astro-cid-ccykbmgk>Releases ↗</a></div></aside><details class="mobile-nav" data-astro-cid-ccykbmgk><summary data-astro-cid-ccykbmgk><span class="eyebrow" data-astro-cid-ccykbmgk>Reference</span> The API</summary><div class="docs-nav" data-astro-cid-wk4lxtzo><details data-section="start" data-astro-cid-wk4lxtzo><summary data-astro-cid-wk4lxtzo><span class="eyebrow" data-astro-cid-wk4lxtzo>Getting started</span><span class="count" data-astro-cid-wk4lxtzo>5</span></summary><ul data-astro-cid-wk4lxtzo><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/getting-started" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>1</span>Overview</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/install" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>2</span>Install the server</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/run-the-server" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>3</span>Run the server</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/agents" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>4</span>Connect a worker</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/first-task" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>5</span>Your first task</a></li></ul></details><details data-section="run" data-astro-cid-wk4lxtzo><summary data-astro-cid-wk4lxtzo><span class="eyebrow" data-astro-cid-wk4lxtzo>Run work</span><span class="count" data-astro-cid-wk4lxtzo>6</span></summary><ul data-astro-cid-wk4lxtzo><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/workflows" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Workflows and schedules</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/repositories" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Repositories</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/triggers" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Triggers and CI</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/environments" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Environments and approvals</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/files" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Files and caches</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/insights" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Trends, tests and output</a></li></ul></details><details data-section="actions" data-astro-cid-wk4lxtzo><summary data-astro-cid-wk4lxtzo><span class="eyebrow" data-astro-cid-wk4lxtzo>Write actions</span><span class="count" data-astro-cid-wk4lxtzo>7</span></summary><ul data-astro-cid-wk4lxtzo><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/actions" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Actions</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/sdk" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Helpers</a></li><li class="child" data-astro-cid-wk4lxtzo><a href="/get-rune/docs/helpers-python" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>–</span>Python</a></li><li class="child" data-astro-cid-wk4lxtzo><a href="/get-rune/docs/helpers-node" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>–</span>JavaScript and TypeScript</a></li><li class="child" data-astro-cid-wk4lxtzo><a href="/get-rune/docs/helpers-go" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>–</span>Go</a></li><li class="child" data-astro-cid-wk4lxtzo><a href="/get-rune/docs/helpers-bash" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>–</span>Bash</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/kinds" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Kinds and resources</a></li></ul></details><details data-section="manage" data-astro-cid-wk4lxtzo><summary data-astro-cid-wk4lxtzo><span class="eyebrow" data-astro-cid-wk4lxtzo>Manage</span><span class="count" data-astro-cid-wk4lxtzo>5</span></summary><ul data-astro-cid-wk4lxtzo><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/dashboards" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Dashboards and reports</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/variables" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Variables and secrets</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/projects" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Projects and roles</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/import-export" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Import and export</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/alerts" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Alerts and metrics</a></li></ul></details><details open data-section="reference" data-astro-cid-wk4lxtzo><summary data-astro-cid-wk4lxtzo><span class="eyebrow" data-astro-cid-wk4lxtzo>Reference</span><span class="count" data-astro-cid-wk4lxtzo>3</span></summary><ul data-astro-cid-wk4lxtzo><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/how-it-works" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>How it works</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/command-line" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>The command line</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/api" aria-current="page" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>API</a></li></ul></details><details data-section="examples" data-astro-cid-wk4lxtzo><summary data-astro-cid-wk4lxtzo><span class="eyebrow" data-astro-cid-wk4lxtzo>Examples</span><span class="count" data-astro-cid-wk4lxtzo>10</span></summary><ul data-astro-cid-wk4lxtzo><li class="sub" data-astro-cid-wk4lxtzo>Checks</li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/dns" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>DNS checks</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/certificates" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Certificate checks</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/services" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Services</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/backups" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Backups</a></li><li class="sub" data-astro-cid-wk4lxtzo>Changes</li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/deploys" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Deploys</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/migrations" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Plan, approve, apply migrations</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/fleet" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Fleet</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/dns-records" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>DNS records as resources</a></li><li class="sub" data-astro-cid-wk4lxtzo>Builds</li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/test-matrix" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Tests on every version</a></li><li data-astro-cid-wk4lxtzo><a href="/get-rune/docs/examples/ci" data-astro-cid-wk4lxtzo><span class="n" data-astro-cid-wk4lxtzo>◇</span>Rune&#39;s own CI</a></li></ul></details></div></details><article class="main" data-astro-cid-ccykbmgk><p class="eyebrow" data-astro-cid-ccykbmgk>Reference</p><h1 class="display text-4xl md:text-5xl mt-3" data-astro-cid-ccykbmgk>The API</h1><p class="lede" data-astro-cid-ccykbmgk>Every endpoint of the server&#39;s HTTP API: what it does, who may call it, the query parameters it reads and the JSON it takes. Made from the server&#39;s code.</p><details class="toc-inline" data-astro-cid-ccykbmgk><summary data-astro-cid-ccykbmgk><span class="eyebrow" data-astro-cid-ccykbmgk>On this page</span> <span class="toc-count" data-astro-cid-ccykbmgk>15 sections</span></summary><ul data-astro-cid-ccykbmgk><li data-astro-cid-ccykbmgk><a href="#signing-in" data-astro-cid-ccykbmgk>Signing in</a></li><li data-astro-cid-ccykbmgk><a href="#you" data-astro-cid-ccykbmgk>You</a></li><li data-astro-cid-ccykbmgk><a href="#projects-and-people" data-astro-cid-ccykbmgk>Projects and people</a></li><li data-astro-cid-ccykbmgk><a href="#tasks" data-astro-cid-ccykbmgk>Tasks</a></li><li data-astro-cid-ccykbmgk><a href="#workflows" data-astro-cid-ccykbmgk>Workflows</a></li><li data-astro-cid-ccykbmgk><a href="#runs" data-astro-cid-ccykbmgk>Runs</a></li><li data-astro-cid-ccykbmgk><a href="#actions" data-astro-cid-ccykbmgk>Actions</a></li><li data-astro-cid-ccykbmgk><a href="#kinds-and-resources" data-astro-cid-ccykbmgk>Kinds and resources</a></li><li data-astro-cid-ccykbmgk><a href="#environments-and-variables" data-astro-cid-ccykbmgk>Environments and variables</a></li><li data-astro-cid-ccykbmgk><a href="#dashboards" data-astro-cid-ccykbmgk>Dashboards</a></li><li data-astro-cid-ccykbmgk><a href="#schedules-and-triggers" data-astro-cid-ccykbmgk>Schedules and triggers</a></li><li data-astro-cid-ccykbmgk><a href="#workers-and-pools" data-astro-cid-ccykbmgk>Workers and pools</a></li><li data-astro-cid-ccykbmgk><a href="#events-and-alerts" data-astro-cid-ccykbmgk>Events and alerts</a></li><li data-astro-cid-ccykbmgk><a href="#import-export-and-git" data-astro-cid-ccykbmgk>Import, export and git</a></li><li data-astro-cid-ccykbmgk><a href="#the-server" data-astro-cid-ccykbmgk>The server</a></li></ul></details><div class="prose" data-astro-cid-ccykbmgk><!-- Made by cmd/rune-apidoc from the server's code: run go generate ./internal/server rather than editing it. -->
+<p>Everything the app and the <code>rune</code> command line do, they do through this API. It is JSON over HTTP, at your server’s address.</p>
+<p>Call it with an access token, made on your account page, as a header. It acts as you, with your roles, so it can do nothing you could not do in the app:</p>
+<pre class="astro-code astro-code-themes rune-light rune-dark" style="--shiki-light:#251d18;--shiki-dark:#ebe6e0;--shiki-light-bg:#f1ede6;--shiki-dark-bg:#141210; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#C2560C;--shiki-dark:#F08A3E">curl</span><span style="--shiki-light:#97700F;--shiki-dark:#E0B84A"> -H</span><span style="--shiki-light:#7B6E64;--shiki-dark:#9C9188"> "</span><span style="--shiki-light:#23716A;--shiki-dark:#5FB8AD">Authorization: Bearer </span><span style="--shiki-light:#9A4A14;--shiki-dark:#F2C79F">$RUNE_TOKEN</span><span style="--shiki-light:#7B6E64;--shiki-dark:#9C9188">"</span><span style="--shiki-light:#23716A;--shiki-dark:#5FB8AD"> https://rune.example.com/api/runs?limit=</span><span style="--shiki-light:#97700F;--shiki-dark:#E0B84A">5</span></span></code></pre>
+<p>An error is JSON with a <code>message</code>: 400 for what was sent, 401 when not signed in, 403 or 404 when not allowed, 409 for a conflict. Your server describes the same as OpenAPI at <code>/api/openapi.json</code>, for generating a client or importing into a tool such as Postman.</p>
+<h2 id="signing-in">Signing in</h2>
+<h3 id="post-apicli-login"><code>POST /api/cli-login</code></h3>
+<p>The command line trading its code for a token.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apiidentity-providers"><code>GET /api/identity-providers</code></h3>
+<p>Every identity provider, and whether one is required.</p>
+<p><em>A server admin.</em></p>
+<h3 id="post-apiidentity-providers"><code>POST /api/identity-providers</code></h3>
+<p>Adds an identity provider.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>slug</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol</code></td>
+<td>string</td>
+<td>oidc | saml</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>hasSecret</code></td>
+<td>boolean</td>
+<td>Whether it has an OIDC client secret, which is never given back.</td>
+</tr>
+<tr>
+<td><code>domains</code></td>
+<td>list of any</td>
+<td>The email domains whose people it may sign in the first time: made an account, or linked to the one of the same email.</td>
+</tr>
+<tr>
+<td><code>groupClaim</code></td>
+<td>string</td>
+<td>The claim, or SAML attribute, its groups are in.</td>
+</tr>
+<tr>
+<td><code>adminGroup</code></td>
+<td>string</td>
+<td>The group whose members are server admins; “” leaves roles to Rune.</td>
+</tr>
+<tr>
+<td><code>groupTeams</code></td>
+<td>list of any</td>
+<td>Groups whose members are in teams.</td>
+</tr>
+<tr>
+<td><code>secret</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="put-apiidentity-providersid"><code>PUT /api/identity-providers/{id}</code></h3>
+<p>Changes an identity provider. Its protocol stays what it is.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>slug</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protocol</code></td>
+<td>string</td>
+<td>oidc | saml</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>hasSecret</code></td>
+<td>boolean</td>
+<td>Whether it has an OIDC client secret, which is never given back.</td>
+</tr>
+<tr>
+<td><code>domains</code></td>
+<td>list of any</td>
+<td>The email domains whose people it may sign in the first time: made an account, or linked to the one of the same email.</td>
+</tr>
+<tr>
+<td><code>groupClaim</code></td>
+<td>string</td>
+<td>The claim, or SAML attribute, its groups are in.</td>
+</tr>
+<tr>
+<td><code>adminGroup</code></td>
+<td>string</td>
+<td>The group whose members are server admins; “” leaves roles to Rune.</td>
+</tr>
+<tr>
+<td><code>groupTeams</code></td>
+<td>list of any</td>
+<td>Groups whose members are in teams.</td>
+</tr>
+<tr>
+<td><code>secret</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apiidentity-providersid"><code>DELETE /api/identity-providers/{id}</code></h3>
+<p>Removes an identity provider, and who it said people are. Their accounts stay.</p>
+<p><em>A server admin.</em></p>
+<h3 id="get-apiinvites"><code>GET /api/invites</code></h3>
+<p>Lists the invites you may see.</p>
+<p><em>A server admin.</em></p>
+<h3 id="post-apiinvites"><code>POST /api/invites</code></h3>
+<p>Makes an invite.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>orgRole</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>teamIds</code></td>
+<td>list of integer</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-apiinvitesaccept"><code>POST /api/invites/accept</code></h3>
+<p>Uses an invite or password-reset link: it sets the password, and the name of a new account, and signs in.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-apiinviteslookup"><code>POST /api/invites/lookup</code></h3>
+<p>Says what an invite or password-reset link is for, and for whom, while it is still open.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apiinvitesid"><code>DELETE /api/invites/{id}</code></h3>
+<p>Deletes an invite.</p>
+<p><em>A server admin.</em></p>
+<h3 id="post-apilogin"><code>POST /api/login</code></h3>
+<p>Makes a login.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-apilogout"><code>POST /api/logout</code></h3>
+<p>Makes a logout.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apisetup"><code>GET /api/setup</code></h3>
+<p>Lists the setup you may see.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<h3 id="post-apisetup"><code>POST /api/setup</code></h3>
+<p>Makes a setup.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apisso"><code>GET /api/sso</code></h3>
+<p>What the sign-in page offers: each enabled provider, and whether only owners may sign in with a password.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<h3 id="put-apissorequired"><code>PUT /api/sso/required</code></h3>
+<p>Has everyone but the server’s owners sign in with an identity provider, or lets them use a password again. Only an owner can.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>required</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-apissoslugacs"><code>POST /api/sso/{slug}/acs</code></h3>
+<p>Where a SAML provider posts what it says of who signed in.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<p>Query: <code>error</code>, <code>error_description</code>, <code>code</code></p>
+<h3 id="get-apissoslugcallback"><code>GET /api/sso/{slug}/callback</code></h3>
+<p>Where an OIDC provider sends the browser back, with a code.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<p>Query: <code>error</code>, <code>error_description</code>, <code>code</code>, <code>state</code></p>
+<h3 id="get-apissosluglink"><code>GET /api/sso/{slug}/link</code></h3>
+<p>Links who signed in at the provider to the account that started linking, which this browser has to be signed in as still.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<p>Query: <code>t</code></p>
+<h3 id="get-apissoslugmetadata"><code>GET /api/sso/{slug}/metadata</code></h3>
+<p>Rune’s SAML metadata for the provider the path names: what to give it, as a file or its URL.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<h3 id="get-apissoslugstart"><code>GET /api/sso/{slug}/start</code></h3>
+<p>Sends the browser to sign in at the provider the path names; ?next is where it comes back to once signed in.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<p>Query: <code>next</code>, <code>link</code></p>
+<h2 id="you">You</h2>
+<h3 id="get-apime"><code>GET /api/me</code></h3>
+<p>Lists the me you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="put-apime"><code>PUT /api/me</code></h3>
+<p>Changes your name, or what you are notified of and how.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notifyPrefs</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-apimecli-login"><code>POST /api/me/cli-login</code></h3>
+<p>The browser saying yes: it returns a code for the command line.</p>
+<p><em>Someone signed in to a browser: not with an access token.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="put-apimenav"><code>PUT /api/me/nav</code></h3>
+<p>Keeps someone’s own section of the menu, or with none, takes it away.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nav</code></td>
+<td>object or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apimenotifications"><code>GET /api/me/notifications</code></h3>
+<p>Lists your notifications, of what you may still see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="delete-apimenotifications"><code>DELETE /api/me/notifications</code></h3>
+<p>Deletes all your notifications.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apimenotificationsread"><code>POST /api/me/notifications/read</code></h3>
+<p>Marks notifications read: those named, or all of them.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ids</code></td>
+<td>list of integer</td>
+<td>Several at once, such as a group of the same notice.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="put-apimepassword"><code>PUT /api/me/password</code></h3>
+<p>Changes your password, given the one you have now.</p>
+<p><em>Someone signed in to a browser: not with an access token.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>current</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apimesso"><code>GET /api/me/sso</code></h3>
+<p>How you sign in: whether with a password, and each provider you could sign in with, and whether your account is linked to it.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="delete-apimessoid"><code>DELETE /api/me/sso/{id}</code></h3>
+<p>Takes away your account’s link to a provider, unless it is the only way you sign in.</p>
+<p><em>Someone signed in to a browser: not with an access token.</em></p>
+<h3 id="post-apimessosluglink"><code>POST /api/me/sso/{slug}/link</code></h3>
+<p>Starts linking your account to the provider the path names: it says where to go, to sign in there as yourself. Only from a browser.</p>
+<p><em>Someone signed in to a browser: not with an access token.</em></p>
+<h3 id="get-apimetokens"><code>GET /api/me/tokens</code></h3>
+<p>Lists your access tokens, without their secrets.</p>
+<p><em>Someone signed in to a browser: not with an access token.</em></p>
+<h3 id="post-apimetokens"><code>POST /api/me/tokens</code></h3>
+<p>Returns the secret this once; only its hash is kept.</p>
+<p><em>Someone signed in to a browser: not with an access token.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiresAt</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apimetokensid"><code>DELETE /api/me/tokens/{id}</code></h3>
+<p>Revokes one of the caller’s own tokens and ends its streams.</p>
+<p><em>Someone signed in to a browser: not with an access token.</em></p>
+<h3 id="get-apimewatches"><code>GET /api/me/watches</code></h3>
+<p>Lists what you watch, to be notified of.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apimewatches"><code>POST /api/me/watches</code></h3>
+<p>Starts or stops watching a project, task, workflow, run, workflow run or dashboard.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>subject</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>subjectId</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="projects-and-people">Projects and people</h2>
+<h3 id="post-apiprojects"><code>POST /api/projects</code></h3>
+<p>Makes a project.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="put-apiprojectsid"><code>PUT /api/projects/{id}</code></h3>
+<p>Changes a project.</p>
+<p><em>At least an admin in the project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apiprojectsid"><code>DELETE /api/projects/{id}</code></h3>
+<p>Refuses while work is in progress, because deleting its runs would leave workers executing things nobody can see.</p>
+<p><em>A server admin.</em></p>
+<h3 id="get-apiprojectsidgrants"><code>GET /api/projects/{id}/grants</code></h3>
+<p>Lists who has which role in the project: people, teams and service accounts.</p>
+<p><em>At least a viewer in the project.</em></p>
+<h3 id="post-apiprojectsidgrants"><code>POST /api/projects/{id}/grants</code></h3>
+<p>Gives a person or a team a role in the project, or changes theirs.</p>
+<p><em>At least an admin in the project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>userId</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>teamId</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apiprojectsidgrantsgrantid"><code>DELETE /api/projects/{id}/grants/{grantId}</code></h3>
+<p>Takes a role in the project away.</p>
+<p><em>At least an admin in the project.</em></p>
+<h3 id="post-apiservice-accounts"><code>POST /api/service-accounts</code></h3>
+<p>Makes an account that nobody signs in as. It is given roles in projects as a person is, and what runs as it, such as a trigger or one of its access tokens, can do what those roles let it.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apiservice-accounts"><code>GET /api/service-accounts</code></h3>
+<p>Lists every service account with its roles and triggers in the projects the caller can see. Only server admins see its tokens.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="patch-apiservice-accountsid"><code>PATCH /api/service-accounts/{id}</code></h3>
+<p>Renames a service account or says what it is for.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apiservice-accountsid"><code>DELETE /api/service-accounts/{id}</code></h3>
+<p>Deletes a service account, and with it its roles, triggers and tokens. What it ran stays, without its name.</p>
+<p><em>A server admin.</em></p>
+<h3 id="post-apiservice-accountsidtokens"><code>POST /api/service-accounts/{id}/tokens</code></h3>
+<p>Makes an access token that acts as a service account, with its roles, for CI to call the API or run rune with. It must expire, and only a server admin in a browser may make one: a token cannot make another.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiresAt</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apiservice-accountsidtokenstokenid"><code>DELETE /api/service-accounts/{id}/tokens/{tokenId}</code></h3>
+<p>Revokes a service account’s token and ends its streams.</p>
+<p><em>A server admin.</em></p>
+<h3 id="get-apiteams"><code>GET /api/teams</code></h3>
+<p>Lists the teams you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apiteams"><code>POST /api/teams</code></h3>
+<p>Makes a team.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>userIds</code></td>
+<td>list of integer</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="put-apiteamsid"><code>PUT /api/teams/{id}</code></h3>
+<p>Changes a team.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>userIds</code></td>
+<td>list of integer</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apiteamsid"><code>DELETE /api/teams/{id}</code></h3>
+<p>Deletes a team.</p>
+<p><em>A server admin.</em></p>
+<h3 id="get-apiusers"><code>GET /api/users</code></h3>
+<p>Lists the users you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="patch-apiusersid"><code>PATCH /api/users/{id}</code></h3>
+<p>Changes an user.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orgRole</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td>boolean or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-apiusersidreset-link"><code>POST /api/users/{id}/reset-link</code></h3>
+<p>Creates a link for an admin to pass on. Rune sends no email.</p>
+<p><em>A server admin.</em></p>
+<h2 id="tasks">Tasks</h2>
+<h3 id="get-apitags"><code>GET /api/tags</code></h3>
+<p>Lists the tags you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>entityType</code></p>
+<h3 id="get-apitask-trends"><code>GET /api/task-trends</code></h3>
+<p>Each task’s trend over the window, for the tasks of the projects in scope that have finished a run in it.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code>, <code>days</code>, <code>tz</code></p>
+<h3 id="get-apitasks"><code>GET /api/tasks</code></h3>
+<p>Lists the tasks you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code>, <code>q</code></p>
+<h3 id="post-apitasks"><code>POST /api/tasks</code></h3>
+<p>Makes a task.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apitasksid"><code>GET /api/tasks/{id}</code></h3>
+<p>Gets a task.</p>
+<p><em>At least a viewer in the task’s project.</em></p>
+<h3 id="put-apitasksid"><code>PUT /api/tasks/{id}</code></h3>
+<p>Changes a task.</p>
+<p><em>At least an editor in the task’s project.</em></p>
+<h3 id="delete-apitasksid"><code>DELETE /api/tasks/{id}</code></h3>
+<p>Deletes a task.</p>
+<p><em>At least an editor in the task’s project.</em></p>
+<h3 id="post-apitasksidchanges"><code>POST /api/tasks/{id}/changes</code></h3>
+<p>What a run with these choices would change, if it were started now, from what is deployed where it would run.</p>
+<p><em>At least a runner in the task’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inputValues</code></td>
+<td>map of string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>runOn</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>environmentId</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-apitasksidpreview"><code>POST /api/tasks/{id}/preview</code></h3>
+<p>Lists the approvals a run would need with a given choice of worker.</p>
+<p><em>At least a viewer in the task’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runOn</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>environmentId</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="put-apitasksidread-only"><code>PUT /api/tasks/{id}/read-only</code></h3>
+<p>Marks the task’s revision as changing nothing, which excuses it from its environment’s approval and from waiting its turn there.</p>
+<p><em>At least an admin in the task’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>revision</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apitasksidrevisions"><code>GET /api/tasks/{id}/revisions</code></h3>
+<p>Lists the task’s revisions, newest first, with who made each and how many runs it had.</p>
+<p><em>At least a viewer in the task’s project.</em></p>
+<h3 id="post-apitasksidrun"><code>POST /api/tasks/{id}/run</code></h3>
+<p>Starts the task, with the inputs, worker and options chosen. It answers with the runs it made: one, or one for each of a matrix’s values.</p>
+<p><em>At least a runner in the task’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inputValues</code></td>
+<td>map of string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>runOn</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scheduledAt</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>environmentId</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apitasksidtests"><code>GET /api/tasks/{id}/tests</code></h3>
+<p>The tests that failed in a task’s runs of the window, those that failed most first, up to 200.</p>
+<p><em>At least a viewer in the task’s project.</em></p>
+<p>Query: <code>days</code>, <code>tz</code></p>
+<h3 id="get-apitasksidtrends"><code>GET /api/tasks/{id}/trends</code></h3>
+<p>Says how a task’s runs went over the last days: how many succeeded, how long they took and waited, day by day, and which failed and then passed unchanged.</p>
+<p><em>At least a viewer in the task’s project.</em></p>
+<p>Query: <code>days</code>, <code>tz</code></p>
+<h3 id="get-apitasksidtriggers"><code>GET /api/tasks/{id}/triggers</code></h3>
+<p>A task’s or a workflow’s triggers: kind is task or workflow.</p>
+<p><em>At least an admin in the task’s project.</em></p>
+<h3 id="post-apitasksidtriggers"><code>POST /api/tasks/{id}/triggers</code></h3>
+<p>Makes a trigger, and is the only time its URL is shown.</p>
+<p><em>At least an admin in the task’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>accountId</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>branches</code></td>
+<td>list of string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>list of string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>webhookSecret</code></td>
+<td>boolean or null</td>
+<td>True for a new webhook secret, shown once; false for none.</td>
+</tr>
+<tr>
+<td><code>statusToken</code></td>
+<td>string or null</td>
+<td>“” for none.</td>
+</tr>
+<tr>
+<td><code>statusContext</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="patch-apitasksidtriggerstriggerid"><code>PATCH /api/tasks/{id}/triggers/{triggerId}</code></h3>
+<p>Changes what a trigger does with a push. Only what is sent changes. A new webhook secret is shown with it this once.</p>
+<p><em>At least an admin in the task’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>branches</code></td>
+<td>list of string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>list of string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>webhookSecret</code></td>
+<td>boolean or null</td>
+<td>True for a new webhook secret, shown once; false for none.</td>
+</tr>
+<tr>
+<td><code>statusToken</code></td>
+<td>string or null</td>
+<td>“” for none.</td>
+</tr>
+<tr>
+<td><code>statusContext</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apitasksidtriggerstriggerid"><code>DELETE /api/tasks/{id}/triggers/{triggerId}</code></h3>
+<p>Removes a trigger; its URL starts nothing from then on.</p>
+<p><em>At least an admin in the task’s project.</em></p>
+<h2 id="workflows">Workflows</h2>
+<h3 id="get-apistage-names"><code>GET /api/stage-names</code></h3>
+<p>Lists the stage names you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="get-apiworkflow-runsid"><code>GET /api/workflow-runs/{id}</code></h3>
+<p>Gets a workflow run.</p>
+<p><em>At least a viewer in the workflow run’s project.</em></p>
+<h3 id="post-apiworkflow-runsidcancel"><code>POST /api/workflow-runs/{id}/cancel</code></h3>
+<p>Cancels a workflow run, and those of its steps’ runs that have not ended.</p>
+<p><em>At least a runner in the workflow run’s project.</em></p>
+<h3 id="get-apiworkflow-runsiddownload"><code>GET /api/workflow-runs/{id}/download</code></h3>
+<p>Sends the output of all of a workflow run’s steps as a file. It is written as it is read, since each step’s may be large.</p>
+<p><em>At least a viewer in the workflow run’s project.</em></p>
+<h3 id="get-apiworkflow-runsidlogs"><code>GET /api/workflow-runs/{id}/logs</code></h3>
+<p>The output of all of a workflow run’s steps together.</p>
+<p><em>At least a viewer in the workflow run’s project.</em></p>
+<h3 id="get-apiworkflows"><code>GET /api/workflows</code></h3>
+<p>Lists the workflows you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="post-apiworkflows"><code>POST /api/workflows</code></h3>
+<p>Makes a workflow.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projectId</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>list of object</td>
+<td></td>
+</tr>
+<tr>
+<td><code>inputs</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>list of string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>executionMode</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>dispatchMode</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>workerPreference</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scheduleConfig</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>approvalPolicy</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>environments</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>defaultEnvironment</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apiworkflowsid"><code>GET /api/workflows/{id}</code></h3>
+<p>Gets a workflow.</p>
+<p><em>At least a viewer in the workflow’s project.</em></p>
+<h3 id="put-apiworkflowsid"><code>PUT /api/workflows/{id}</code></h3>
+<p>Changes a workflow.</p>
+<p><em>At least an editor in the workflow’s project.</em></p>
+<h3 id="delete-apiworkflowsid"><code>DELETE /api/workflows/{id}</code></h3>
+<p>Deletes a workflow.</p>
+<p><em>At least an editor in the workflow’s project.</em></p>
+<h3 id="post-apiworkflowsidchanges"><code>POST /api/workflows/{id}/changes</code></h3>
+<p>What each step would change, if the workflow were started now, from what is deployed where it would run.</p>
+<p><em>At least a runner in the workflow’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inputValues</code></td>
+<td>map of string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>runOn</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>environmentId</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apiworkflowsidgraph"><code>GET /api/workflows/{id}/graph</code></h3>
+<p>Lays out the steps, with the state of the newest workflow run.</p>
+<p><em>At least a viewer in the workflow’s project.</em></p>
+<h3 id="get-apiworkflowsidlogs"><code>GET /api/workflows/{id}/logs</code></h3>
+<p>The output of a workflow’s latest runs together, oldest first so that the newest ends it, each with what became of it.</p>
+<p><em>At least a viewer in the workflow’s project.</em></p>
+<p>Query: <code>limit</code></p>
+<h3 id="post-apiworkflowsidpreview"><code>POST /api/workflows/{id}/preview</code></h3>
+<p>Lists the approvals needed before the workflow starts, and those its steps will ask for when they are reached.</p>
+<p><em>At least a viewer in the workflow’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runOn</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>environmentId</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-apiworkflowsidrun"><code>POST /api/workflows/{id}/run</code></h3>
+<p>Starts the workflow, with the inputs and options chosen. It answers with the workflow runs it made.</p>
+<p><em>At least a runner in the workflow’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inputValues</code></td>
+<td>map of string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>runOn</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scheduledAt</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>environmentId</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apiworkflowsidruns"><code>GET /api/workflows/{id}/runs</code></h3>
+<p>Lists the workflow’s runs, newest first.</p>
+<p><em>At least a viewer in the workflow’s project.</em></p>
+<p>Query: <code>before</code>, <code>limit</code></p>
+<h3 id="get-apiworkflowsidtriggers"><code>GET /api/workflows/{id}/triggers</code></h3>
+<p>A task’s or a workflow’s triggers: kind is task or workflow.</p>
+<p><em>At least an admin in the workflow’s project.</em></p>
+<h3 id="post-apiworkflowsidtriggers"><code>POST /api/workflows/{id}/triggers</code></h3>
+<p>Makes a trigger, and is the only time its URL is shown.</p>
+<p><em>At least an admin in the workflow’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>accountId</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>branches</code></td>
+<td>list of string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>list of string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>webhookSecret</code></td>
+<td>boolean or null</td>
+<td>True for a new webhook secret, shown once; false for none.</td>
+</tr>
+<tr>
+<td><code>statusToken</code></td>
+<td>string or null</td>
+<td>“” for none.</td>
+</tr>
+<tr>
+<td><code>statusContext</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="patch-apiworkflowsidtriggerstriggerid"><code>PATCH /api/workflows/{id}/triggers/{triggerId}</code></h3>
+<p>Changes what a trigger does with a push. Only what is sent changes. A new webhook secret is shown with it this once.</p>
+<p><em>At least an admin in the workflow’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>branches</code></td>
+<td>list of string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>list of string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>webhookSecret</code></td>
+<td>boolean or null</td>
+<td>True for a new webhook secret, shown once; false for none.</td>
+</tr>
+<tr>
+<td><code>statusToken</code></td>
+<td>string or null</td>
+<td>“” for none.</td>
+</tr>
+<tr>
+<td><code>statusContext</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apiworkflowsidtriggerstriggerid"><code>DELETE /api/workflows/{id}/triggers/{triggerId}</code></h3>
+<p>Removes a trigger; its URL starts nothing from then on.</p>
+<p><em>At least an admin in the workflow’s project.</em></p>
+<h2 id="runs">Runs</h2>
+<h3 id="get-apiapprovals"><code>GET /api/approvals</code></h3>
+<p>Lists the approvals you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code>, <code>open</code>, <code>before</code>, <code>limit</code></p>
+<h3 id="get-apiapprovalswaiting"><code>GET /api/approvals/waiting</code></h3>
+<p>Counts the open requests the caller could decide on now, however many there are.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="get-apiapprovalsid"><code>GET /api/approvals/{id}</code></h3>
+<p>Everything an approver needs to decide: exactly what would execute, with what inputs, and where.</p>
+<p><em>At least a viewer in the approval’s project.</em></p>
+<h3 id="post-apiapprovalsiddecide"><code>POST /api/approvals/{id}/decide</code></h3>
+<p>Approves or rejects what an approval request asks for, with a comment.</p>
+<p><em>At least a viewer in the approval’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>decision</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>specHash</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>signature</code></td>
+<td>string</td>
+<td>The approver’s own signature of it, from rune approve.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-apiapprovalsidwithdraw"><code>POST /api/approvals/{id}/withdraw</code></h3>
+<p>Takes back the caller’s approval, until what it allowed starts.</p>
+<p><em>At least a viewer in the approval’s project.</em></p>
+<h3 id="get-apicaches"><code>GET /api/caches</code></h3>
+<p>The shared cache of the projects someone may see, or of the one ?project names: what rune cache save sent the server.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="delete-apicachesid"><code>DELETE /api/caches/{id}</code></h3>
+<p>Removes an entry from a project’s shared cache, so that the next run that restores it builds it again.</p>
+<p><em>At least an editor in the cache’s project.</em></p>
+<h3 id="get-apilatest-runs"><code>GET /api/latest-runs</code></h3>
+<p>Lists, for each task and each environment it ran in, its last completed run and, with a repository, whether that is what its ref is now. It is of the tasks with a repository, or of one task or the tasks with a tag; environments narrows it.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code>, <code>task</code>, <code>tag</code>, <code>environments</code></p>
+<h3 id="get-apilogsstream"><code>GET /api/logs/stream</code></h3>
+<p>Streams, together, the output of runs on workers and what the agents themselves log, as it comes, after the end of what was said before. It takes the output of runs in projects one may see, and the lines of agents one may manage, as their own page does. ?workers= and ?projects= (comma lists) narrow it; ?source=runs or ?source=agents takes only those. An agent’s lines belong to no project, so naming projects leaves them out.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>workers</code>, <code>projects</code>, <code>source</code></p>
+<h3 id="get-apioutput-search"><code>GET /api/output-search</code></h3>
+<p>Finds text in the output of runs made in the last days, of the projects in scope, optionally of one task or in one status. It is the same whatever the case of the letters.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>q</code>, <code>project</code>, <code>days</code>, <code>task</code>, <code>status</code></p>
+<h3 id="get-apiruns"><code>GET /api/runs</code></h3>
+<p>Lists the runs you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code>, <code>taskId</code>, <code>taskRevision</code>, <code>workflowId</code>, <code>workflowRunId</code>, <code>workerId</code>, <code>requestedBy</code>, <code>retryOf</code>, <code>q</code>, <code>trigger</code>, <code>finishedHours</code>, <code>before</code>, <code>limit</code>, <code>status</code>, <code>environmentId</code></p>
+<h3 id="get-apirunsid"><code>GET /api/runs/{id}</code></h3>
+<p>Gets a run.</p>
+<p><em>At least a viewer in the run’s project.</em></p>
+<h3 id="get-apirunsidartifacts"><code>GET /api/runs/{id}/artifacts</code></h3>
+<p>The files it kept.</p>
+<p><em>At least a viewer in the run’s project.</em></p>
+<h3 id="get-apirunsidartifactspath"><code>GET /api/runs/{id}/artifacts/{path}</code></h3>
+<p>Downloads one of them. Whatever a run wrote is only ever a file to save, never a page of this server’s address, where it would act as whoever opened it.</p>
+<p><em>At least a viewer in the run’s project.</em></p>
+<h3 id="post-apirunsidcancel"><code>POST /api/runs/{id}/cancel</code></h3>
+<p>Cancels a run. Editors may cancel any; others, those they started.</p>
+<p><em>At least a runner in the run’s project.</em></p>
+<h3 id="get-apirunsidchanges"><code>GET /api/runs/{id}/changes</code></h3>
+<p>What it changes from what is deployed where it runs: its repository’s files, and which variables are sent with other values.</p>
+<p><em>At least a viewer in the run’s project.</em></p>
+<h3 id="get-apirunsiddownload"><code>GET /api/runs/{id}/download</code></h3>
+<p>A run’s output as a text file, with what ran and how it ended at the top.</p>
+<p><em>At least a viewer in the run’s project.</em></p>
+<h3 id="get-apirunsidlogs"><code>GET /api/runs/{id}/logs</code></h3>
+<p>A run’s output as kept, from after the piece numbered after, and the number of the last.</p>
+<p><em>At least a viewer in the run’s project.</em></p>
+<p>Query: <code>after</code></p>
+<h3 id="get-apirunsidmatrix"><code>GET /api/runs/{id}/matrix</code></h3>
+<p>The runs started with it for the other combinations of its task’s matrix, and itself, in the order they were made: none when it is not one of a matrix’s.</p>
+<p><em>At least a viewer in the run’s project.</em></p>
+<h3 id="get-apirunsidoutputs"><code>GET /api/runs/{id}/outputs</code></h3>
+<p>The values its commands said for those after them.</p>
+<p><em>At least a viewer in the run’s project.</em></p>
+<h3 id="post-apirunsidpause"><code>POST /api/runs/{id}/pause</code></h3>
+<p>Pauses a run that waits to start, so it does not, until it is resumed.</p>
+<p><em>At least a runner in the run’s project.</em></p>
+<h3 id="get-apirunsidreport"><code>GET /api/runs/{id}/report</code></h3>
+<p>What the run said about the things it looked at.</p>
+<p><em>At least a viewer in the run’s project.</em></p>
+<h3 id="post-apirunsidrerun"><code>POST /api/runs/{id}/rerun</code></h3>
+<p>Makes a new run of what a run ran, as it ran it.</p>
+<p><em>At least a runner in the run’s project.</em></p>
+<h3 id="post-apirunsidresume"><code>POST /api/runs/{id}/resume</code></h3>
+<p>Lets a paused run start.</p>
+<p><em>At least a runner in the run’s project.</em></p>
+<h3 id="get-apirunsidstream"><code>GET /api/runs/{id}/stream</code></h3>
+<p>Sends a run’s output and state as they happen. It subscribes before reading what is stored, so nothing is missed in between; a client drops any piece whose number it has already seen.</p>
+<p><em>At least a viewer in the run’s project.</em></p>
+<h3 id="get-apirunsidtests"><code>GET /api/runs/{id}/tests</code></h3>
+<p>What its JUnit reports said.</p>
+<p><em>At least a viewer in the run’s project.</em></p>
+<h2 id="actions">Actions</h2>
+<h3 id="get-apiactions"><code>GET /api/actions</code></h3>
+<p>Lists the actions you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="post-apiactions"><code>POST /api/actions</code></h3>
+<p>Makes an action.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apiactionstry"><code>POST /api/actions/try</code></h3>
+<p>Runs an action as it is in the form, before it is saved, on the machine of whoever tries it. It is code they could have saved and run, so it takes the role that would, and nothing is kept but the run.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projectId</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>object</td>
+<td></td>
+</tr>
+<tr>
+<td><code>with</code></td>
+<td>map of string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apiactionsid"><code>GET /api/actions/{id}</code></h3>
+<p>Gets an action.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="put-apiactionsid"><code>PUT /api/actions/{id}</code></h3>
+<p>Changes an action.</p>
+<p><em>At least an editor in the action’s project.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="delete-apiactionsid"><code>DELETE /api/actions/{id}</code></h3>
+<p>Deletes an action.</p>
+<p><em>At least an editor in the action’s project.</em></p>
+<h3 id="get-apiactionsidlibraries"><code>GET /api/actions/{id}/libraries</code></h3>
+<p>The libraries the action uses, each at the revision it is pinned to, as a run is given them.</p>
+<p><em>At least a viewer in the action’s project.</em></p>
+<h3 id="get-apiactionsidrevisions"><code>GET /api/actions/{id}/revisions</code></h3>
+<p>All of them for the action’s own project. Others see the one they are offered and those they have accepted: an older one may hold what was taken out since.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="put-apiactionsidsharing"><code>PUT /api/actions/{id}/sharing</code></h3>
+<p>Says which other projects the action is offered to.</p>
+<p><em>At least an admin in the action’s project.</em></p>
+<p>Query: <code>project</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>all</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>projectIds</code></td>
+<td>list of integer</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="put-apiactionsiduseproject"><code>PUT /api/actions/{id}/use/{project}</code></h3>
+<p>Makes a revision of another project’s action the one {project} uses.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>revision</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apiactionsiduseproject"><code>DELETE /api/actions/{id}/use/{project}</code></h3>
+<p>Takes the action out of {project}.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apiimagesdigest"><code>GET /api/images/digest</code></h3>
+<p>The digest a container image’s tag names now, from its registry, to pin it.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code>, <code>image</code></p>
+<h3 id="get-apiimagestags"><code>GET /api/images/tags</code></h3>
+<p>Lists a container image’s tags, from its registry.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code>, <code>image</code>, <code>q</code></p>
+<h3 id="post-apirepositoriesdocuments"><code>POST /api/repositories/documents</code></h3>
+<p>Reads the documents in a repository, for importing: the file at path, or those in the YAML files in that folder, at the commit ref is now. Files that are not Rune’s documents are passed over, unless named alone. Each action is given where it came from, so that it can be updated from there. It takes an editor, as importing does.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projectId</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sshKey</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apirepositoriesrefs"><code>GET /api/repositories/refs</code></h3>
+<p>Lists what the repository at url has. One at an https:// address is asked by the server, as it is when a run is created: not at a private address, and with the project’s token if one is named, not a protected one. One over SSH is asked with the key in the project’s variable named, of a host in the server’s known hosts. One at a path is asked of an online worker of the project that offers it, which says only of what it offers. It takes an editor, who could have a task list them anyway.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code>, <code>url</code>, <code>token</code>, <code>username</code>, <code>sshKey</code></p>
+<h2 id="kinds-and-resources">Kinds and resources</h2>
+<h3 id="get-apikinds"><code>GET /api/kinds</code></h3>
+<p>Lists the kinds you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="get-apikindsid"><code>GET /api/kinds/{id}</code></h3>
+<p>Gets a kind.</p>
+<p><em>At least a viewer in the kind’s project.</em></p>
+<h3 id="delete-apikindsid"><code>DELETE /api/kinds/{id}</code></h3>
+<p>Takes away a kind that has no resources left: each of those is deleted first, on its own.</p>
+<p><em>At least an admin in the kind’s project.</em></p>
+<h3 id="get-apiresources"><code>GET /api/resources</code></h3>
+<p>Lists those of the projects in scope; with kind, a kind’s, by its number or its name.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code>, <code>kind</code></p>
+<h3 id="get-apiresourcesid"><code>GET /api/resources/{id}</code></h3>
+<p>Gets a resource.</p>
+<p><em>At least a viewer in the resource’s project.</em></p>
+<h3 id="delete-apiresourcesid"><code>DELETE /api/resources/{id}</code></h3>
+<p>Deletes a resource.</p>
+<p><em>At least an editor in the resource’s project.</em></p>
+<p>Query: <code>force</code></p>
+<h3 id="post-apiresourcesidreconcile"><code>POST /api/resources/{id}/reconcile</code></h3>
+<p>Has its kind’s controller run for a resource now, rather than when it is next due: as a resync, as whoever last applied it. A run started by hand from the controller’s own page is for no resource, so this is how to run it for one.</p>
+<p><em>At least a runner in the resource’s project.</em></p>
+<h2 id="environments-and-variables">Environments and variables</h2>
+<h3 id="get-apienvironments"><code>GET /api/environments</code></h3>
+<p>Lists the environments you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="post-apienvironments"><code>POST /api/environments</code></h3>
+<p>Makes an environment.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apienvironmentsid"><code>GET /api/environments/{id}</code></h3>
+<p>Gets an environment.</p>
+<p><em>At least a viewer in the environment’s project.</em></p>
+<h3 id="put-apienvironmentsid"><code>PUT /api/environments/{id}</code></h3>
+<p>Changes an environment.</p>
+<p><em>At least an admin in the environment’s project.</em></p>
+<h3 id="delete-apienvironmentsid"><code>DELETE /api/environments/{id}</code></h3>
+<p>Deletes an environment.</p>
+<p><em>At least an admin in the environment’s project.</em></p>
+<h3 id="get-apisecret-providers"><code>GET /api/secret-providers</code></h3>
+<p>Gives server admins every manager. Anyone else sees the name and kind of those shared with a project they are an admin of, which they may make variables from.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apisecret-providers"><code>POST /api/secret-providers</code></h3>
+<p>Adds a manager, once it can be reached.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>map of string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>list of string</td>
+<td>secret settings to empty, since leaving one out keeps it</td>
+</tr>
+<tr>
+<td><code>projectIds</code></td>
+<td>list of integer</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apisecret-providerskinds"><code>GET /api/secret-providers/kinds</code></h3>
+<p>The kinds of secret manager there are, and what each needs.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="put-apisecret-providersid"><code>PUT /api/secret-providers/{id}</code></h3>
+<p>Changes a manager’s name, settings or projects. A project that has variables naming secrets in it stays.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>map of string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>list of string</td>
+<td>secret settings to empty, since leaving one out keeps it</td>
+</tr>
+<tr>
+<td><code>projectIds</code></td>
+<td>list of integer</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apisecret-providersid"><code>DELETE /api/secret-providers/{id}</code></h3>
+<p>Removes a manager that no variable names a secret in.</p>
+<p><em>A server admin.</em></p>
+<h3 id="get-apivariables"><code>GET /api/variables</code></h3>
+<p>Gives names only. Global ones are listed for everyone who can run things, since their runs receive them.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="post-apivariables"><code>POST /api/variables</code></h3>
+<p>Stores one or many values.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projectId</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protectedOnly</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>variables</code></td>
+<td>list of object</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="put-apivariablesid"><code>PUT /api/variables/{id}</code></h3>
+<p>Changes the value, where it is sent, or both. Leaving the value out keeps it.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td>string or null</td>
+<td>Or the secret Ref names in the manager called Provider.</td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>protectedOnly</code></td>
+<td>boolean or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apivariablesid"><code>DELETE /api/variables/{id}</code></h3>
+<p>Deletes a variable.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apivariablesidreveal"><code>POST /api/variables/{id}/reveal</code></h3>
+<p>A secret variable’s value. It is recorded in the events that it was shown.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h2 id="dashboards">Dashboards</h2>
+<h3 id="get-apidashboard"><code>GET /api/dashboard</code></h3>
+<p>Counts what the user can see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="get-apidashboards"><code>GET /api/dashboards</code></h3>
+<p>Lists the dashboards you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="post-apidashboards"><code>POST /api/dashboards</code></h3>
+<p>Makes a dashboard.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projectId</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>document</code></td>
+<td>any</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-apidashboardspreview"><code>POST /api/dashboards/preview</code></h3>
+<p>What a document would show if it were saved.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>tz</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projectId</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>document</code></td>
+<td>any</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apidashboardsid"><code>GET /api/dashboards/{id}</code></h3>
+<p>Gets a dashboard.</p>
+<p><em>At least a viewer in the dashboard’s project.</em></p>
+<h3 id="put-apidashboardsid"><code>PUT /api/dashboards/{id}</code></h3>
+<p>Changes a dashboard.</p>
+<p><em>At least an editor in the dashboard’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projectId</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>document</code></td>
+<td>any</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apidashboardsid"><code>DELETE /api/dashboards/{id}</code></h3>
+<p>Deletes a dashboard.</p>
+<p><em>At least an editor in the dashboard’s project.</em></p>
+<h3 id="get-apidashboardsiddata"><code>GET /api/dashboards/{id}/data</code></h3>
+<p>What the dashboard shows now: each panel’s values, and its checks.</p>
+<p><em>At least a viewer in the dashboard’s project.</em></p>
+<p>Query: <code>tz</code></p>
+<h3 id="get-apidashboardsidhistory"><code>GET /api/dashboards/{id}/history</code></h3>
+<p>What became of one thing a panel shows, newest first.</p>
+<p><em>At least a viewer in the dashboard’s project.</em></p>
+<p>Query: <code>row</code></p>
+<h3 id="post-apidashboardsidrefresh"><code>POST /api/dashboards/{id}/refresh</code></h3>
+<p>Runs the tasks whose reports are old or, when somebody asks, all of them. A page sends it for as long as it is being looked at, so what it does by itself is kept to what an admin has said changes nothing.</p>
+<p><em>At least a runner in the dashboard’s project.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>force</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>environmentId</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apidashboardsidvalues"><code>GET /api/dashboards/{id}/values</code></h3>
+<p>The numbers of the facts a panel keeps, of one thing it shows, oldest first: those of the last trendDays, and the one before, which they start from.</p>
+<p><em>At least a viewer in the dashboard’s project.</em></p>
+<p>Query: <code>row</code></p>
+<h2 id="schedules-and-triggers">Schedules and triggers</h2>
+<h3 id="get-apischeduleupcoming"><code>GET /api/schedule/upcoming</code></h3>
+<p>Projects schedules forward, and lists runs already scheduled.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code>, <code>days</code></p>
+<h3 id="post-apitriggerssecret"><code>POST /api/triggers/{secret}</code></h3>
+<p>Starts what a trigger starts, as its service account. Its inputs are checked as anyone’s who may only run things, and it waits for the same approvals. A git host’s webhook starts nothing for a ping, a branch or tag deleted, a branch the trigger does not start for, or an event it does not start for: a push, or a pull request opened, reopened or with new commits. A pull request’s branch is the one it would merge into. What was pushed is checked out where the pushed repository is. A trigger with a webhook secret takes only a host’s webhook signed with it.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<h3 id="get-apitriggerssecretrunsid"><code>GET /api/triggers/{secret}/runs/{id}</code></h3>
+<p>Says how a run or a workflow run a trigger started is going, to whoever has the trigger’s URL, such as the CI job that called it. kind is run or workflow-run. Nothing else is told: not a run’s output, nor runs the trigger did not start.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<h3 id="get-apitriggerssecretworkflow-runsid"><code>GET /api/triggers/{secret}/workflow-runs/{id}</code></h3>
+<p>Says how a run or a workflow run a trigger started is going, to whoever has the trigger’s URL, such as the CI job that called it. kind is run or workflow-run. Nothing else is told: not a run’s output, nor runs the trigger did not start.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<h3 id="get-apiutilcron-describe"><code>GET /api/util/cron-describe</code></h3>
+<p>Says in words when a cron expression fires.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>expr</code></p>
+<h2 id="workers-and-pools">Workers and pools</h2>
+<h3 id="get-apiagentbinary"><code>GET /api/agent/binary</code></h3>
+<p>Serves rune, which is also the agent. Only these names are ever looked up: rune-&lt;os&gt;-&lt;arch&gt;, or rune-agent-linux-&lt;arch&gt; as servers built before there was one binary have it.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<p>Query: <code>arch</code>, <code>os</code></p>
+<h3 id="get-apiagentbinarysig"><code>GET /api/agent/binary.sig</code></h3>
+<p>The release’s signature of what Binary hands out, which an agent from a release checks before it upgrades to it.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<p>Query: <code>arch</code>, <code>os</code></p>
+<h3 id="post-apiagentenroll"><code>POST /api/agent/enroll</code></h3>
+<p>Exchanges a single-use token, or a join key, for a durable credential.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>What a worker added by a join key is called; without it, its hostname.</td>
+</tr>
+<tr>
+<td><code>hostname</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>os</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>arch</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>agentVersion</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>runAs</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td>object or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>policy</code></td>
+<td>object or null</td>
+<td>What it allows, as its own policy says: for the server to send it only that, wait for the approvals it needs, and show. The agent checks every run itself.</td>
+</tr>
+<tr>
+<td><code>place</code></td>
+<td>object or null</td>
+<td>Where it runs, as far as it can tell.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apiagentinstallsh"><code>GET /api/agent/install.sh</code></h3>
+<p>The same for everyone apart from this server’s own address, which comes from configuration rather than from the request.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<h3 id="post-apiagentsetup"><code>POST /api/agent/setup</code></h3>
+<p>What a machine runs as root before its agent is installed, for the join key or install command it is being added with: the setup that names, and nothing (204) for one that names none. It uses neither.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<h3 id="post-apiagentsetup-log"><code>POST /api/agent/setup-log</code></h3>
+<p>Takes what a pool’s machine’s setup and boot printed, from offset, with the join key made for it, used or not, until it expires.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<p>Query: <code>offset</code></p>
+<h3 id="get-apijoin-keys"><code>GET /api/join-keys</code></h3>
+<p>Lists the usable keys you made, and an org admin’s everyone’s.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apijoin-keys"><code>POST /api/join-keys</code></h3>
+<p>Makes a key for the workers you could add yourself.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>personal</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>projectIds</code></td>
+<td>list of integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>list of string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>imagesOnly</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>reusable</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expiresInHours</code></td>
+<td>integer</td>
+<td>0: a day</td>
+</tr>
+<tr>
+<td><code>approvalPolicy</code></td>
+<td>string</td>
+<td>its workers are protected</td>
+</tr>
+<tr>
+<td><code>setupId</code></td>
+<td>integer or null</td>
+<td>what each machine runs before its agent is installed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apijoin-keysid"><code>DELETE /api/join-keys/{id}</code></h3>
+<p>Revokes a key. Workers it added stay.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apipools"><code>GET /api/pools</code></h3>
+<p>Lists the pools you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="get-apipoolsid"><code>GET /api/pools/{id}</code></h3>
+<p>Gets a pool.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="delete-apipoolsid"><code>DELETE /api/pools/{id}</code></h3>
+<p>Removes a pool that has no machines: pausing it removes them.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apipoolsidlogs"><code>GET /api/pools/{id}/logs</code></h3>
+<p>What its machines printed in their setup and boot, without the text: which step each is on, or how it ended.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apipoolsidlogsmachine"><code>GET /api/pools/{id}/logs/{machine}</code></h3>
+<p>What one of its machines printed, by the machine’s name.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apipoolsidlogsmachinedownload"><code>GET /api/pools/{id}/logs/{machine}/download</code></h3>
+<p>What one of its machines printed, as a file.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apipoolsidpause"><code>POST /api/pools/{id}/pause</code></h3>
+<p>Stops it starting machines, and removes those it has once they have no run.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apipoolsidresume"><code>POST /api/pools/{id}/resume</code></h3>
+<p>Lets a pool that stopped after failing to make workers try again.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apipoolsidscript"><code>GET /api/pools/{id}/script</code></h3>
+<p>What each of its machines runs at first boot, as its user data, with its variables’ values and its join key left out.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apipoolsidsnapshot"><code>POST /api/pools/{id}/snapshot</code></h3>
+<p>Makes a snapshot of the pool’s setup, which its machines then start from.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="delete-apipoolsidsnapshot"><code>DELETE /api/pools/{id}/snapshot</code></h3>
+<p>Removes its snapshot from the cloud, and stops one being made; its machines start from its image again.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apisetups"><code>GET /api/setups</code></h3>
+<p>Those of the projects asked for, or of every one the user sees.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="get-apisetupsid"><code>GET /api/setups/{id}</code></h3>
+<p>Gets a setup.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="delete-apisetupsid"><code>DELETE /api/setups/{id}</code></h3>
+<p>Removes a setup that no pool includes. Join keys and workers that name it keep no setup.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apisetupsidlogs"><code>GET /api/setups/{id}/logs</code></h3>
+<p>Those of the machines that ran it before their agent was installed, without their text.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apisetupsidlogslog"><code>GET /api/setups/{id}/logs/{log}</code></h3>
+<p>What one machine printed as it ran it.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apisetupsidlogslogdownload"><code>GET /api/setups/{id}/logs/{log}/download</code></h3>
+<p>That, as a file.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apiworkers"><code>GET /api/workers</code></h3>
+<p>Lists the workers you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="post-apiworkers"><code>POST /api/workers</code></h3>
+<p>Makes a worker.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>list of string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>personal</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>projectIds</code></td>
+<td>list of integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>approvalPolicy</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>imagesOnly</code></td>
+<td>boolean</td>
+<td>It takes only actions in an image, so that the container is all a run has.</td>
+</tr>
+<tr>
+<td><code>setupId</code></td>
+<td>integer or null</td>
+<td>The setup its machine runs as root before its agent is installed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apiworkersid"><code>GET /api/workers/{id}</code></h3>
+<p>Gets a worker.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="put-apiworkersid"><code>PUT /api/workers/{id}</code></h3>
+<p>Changes a worker.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="delete-apiworkersid"><code>DELETE /api/workers/{id}</code></h3>
+<p>Deletes a worker.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apiworkersidapprove"><code>POST /api/workers/{id}/approve</code></h3>
+<p>Ends the hold on a protected worker a join key added, so that it gets runs and variables. Rejecting one is deleting it.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apiworkersidenroll"><code>POST /api/workers/{id}/enroll</code></h3>
+<p>Gives the command that installs a worker the server made, with a credential that works once.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apiworkersidprobe"><code>POST /api/workers/{id}/probe</code></h3>
+<p>Asks a worker to look again for the programs actions need, as it does when it starts and every ten minutes.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apiworkersidrestart"><code>POST /api/workers/{id}/restart</code></h3>
+<p>Asks a worker’s agent to start again once what it is running has finished, taking no new runs meanwhile: under systemd, through systemd, so that its unit is read again; otherwise as it is. It answers how, or why it cannot.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apiworkersidrevoke"><code>POST /api/workers/{id}/revoke</code></h3>
+<p>Ends a machine’s access for good: its credential is gone, and getting a new one takes an enrollment token from someone who manages the worker.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apiworkersidservice"><code>GET /api/workers/{id}/service</code></h3>
+<p>Asks a worker’s agent how it is kept running and what it has logged: its systemd unit and journal, or, without systemd, how it was started and its own log since then.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apiworkersidsetup-log"><code>GET /api/workers/{id}/setup-log</code></h3>
+<p>What the worker’s machine printed as it ran its setup, before its agent was installed: null for one that ran none.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apiworkersidsetup-logdownload"><code>GET /api/workers/{id}/setup-log/download</code></h3>
+<p>What it printed, as a file.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apiworkersidui"><code>GET /api/workers/{id}/ui</code></h3>
+<p>A page of the agent’s own, which it serves over its stream when asked: how it is, its runs, what it has and its log. Only a token may ask, as rune port-forward does, so that what an agent sends is never a page of this server’s own address, where it could act as whoever looks at it.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apiworkersiduipath"><code>GET /api/workers/{id}/ui/{path}</code></h3>
+<p>A page of the agent’s own, which it serves over its stream when asked: how it is, its runs, what it has and its log. Only a token may ask, as rune port-forward does, so that what an agent sends is never a page of this server’s own address, where it could act as whoever looks at it.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apiworkersidupgrade"><code>POST /api/workers/{id}/upgrade</code></h3>
+<p>Asks a connected worker to upgrade itself to the version this server hands out.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h2 id="events-and-alerts">Events and alerts</h2>
+<h3 id="get-apialerts"><code>GET /api/alerts</code></h3>
+<p>Lists the alerts you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="post-apialerts"><code>POST /api/alerts</code></h3>
+<p>Makes an alert.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projectId</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>list of string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>severity</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apialertstypes"><code>GET /api/alerts/types</code></h3>
+<p>The event types seen lately where p manages alerts, to choose from.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apialertsid"><code>GET /api/alerts/{id}</code></h3>
+<p>Gets an alert.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="put-apialertsid"><code>PUT /api/alerts/{id}</code></h3>
+<p>Changes an alert.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="delete-apialertsid"><code>DELETE /api/alerts/{id}</code></h3>
+<p>Deletes an alert.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apialertsidsecret"><code>POST /api/alerts/{id}/secret</code></h3>
+<p>Makes the alert a new secret. The old one stops working at once.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apialertsidtest"><code>POST /api/alerts/{id}/test</code></h3>
+<p>Posts an event of type alert.test, once, and says how it went.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apievents"><code>GET /api/events</code></h3>
+<p>Lists the events you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>offset</code>, <code>project</code>, <code>eventType</code>, <code>before</code>, <code>actor</code>, <code>q</code>, <code>limit</code></p>
+<h3 id="get-apieventsdownload"><code>GET /api/events/download</code></h3>
+<p>The events you may see, filtered as listing them is, as a text file.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code>, <code>eventType</code>, <code>before</code>, <code>actor</code>, <code>q</code></p>
+<h3 id="get-apieventsid"><code>GET /api/events/{id}</code></h3>
+<p>Goes through the same filter as the list, so whatever is listed can be opened and nothing else can.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code>, <code>eventType</code>, <code>before</code>, <code>actor</code>, <code>q</code></p>
+<h3 id="get-apistream"><code>GET /api/stream</code></h3>
+<p>The one live connection each browser tab keeps open.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h2 id="import-export-and-git">Import, export and git</h2>
+<h3 id="post-apiexport"><code>POST /api/export</code></h3>
+<p>Gives things as the documents Import reads.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items</code></td>
+<td>list of object</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apigit-syncs"><code>GET /api/git-syncs</code></h3>
+<p>A project’s, for its admins.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<p>Query: <code>project</code></p>
+<h3 id="post-apigit-syncs"><code>POST /api/git-syncs</code></h3>
+<p>Keeps a project as a folder of a repository says, and applies it now. The push hook’s address is given only here and when it is made again.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projectId</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sshKey</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-apigit-syncshooksecret"><code>POST /api/git-syncs/hook/{secret}</code></h3>
+<p>The push hook: it says only that the branch may have moved, so it is looked at soon. Anything may call it with the secret; what it sends is not read.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<h3 id="put-apigit-syncsid"><code>PUT /api/git-syncs/{id}</code></h3>
+<p>Changes what it reads, or turns it off or on. Whoever saves it is who it imports as from then on, and it is applied again now.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sshKey</code></td>
+<td>string or null</td>
+<td></td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apigit-syncsid"><code>DELETE /api/git-syncs/{id}</code></h3>
+<p>Stops keeping it. What it made stays.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apigit-syncsidapply"><code>POST /api/git-syncs/{id}/apply</code></h3>
+<p>Applies it now, even at the commit it was applied at.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apigit-syncsidhook"><code>POST /api/git-syncs/{id}/hook</code></h3>
+<p>Makes a new address for the push hook, and the old one stops working.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="post-apiimport"><code>POST /api/import</code></h3>
+<p>Creates what documents describe in each of the projects they are for or, with update, also makes what is already there match them. Either all of it is done in all of them or nothing is. It goes through the same checks as doing each by hand. With preview it says what it would do.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projectIds</code></td>
+<td>list of integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>resources</code></td>
+<td>list of any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>update</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>base</code></td>
+<td>map of string</td>
+<td>The hash each action, by name, had when it was taken to be changed: one that has changed since is not changed again.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apischema"><code>GET /api/schema</code></h3>
+<p>Serves the schema documents are checked against.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<h3 id="get-apischemaown"><code>GET /api/schema/own</code></h3>
+<p>The schema with the kinds of every project someone can see in it, so that an editor suggests and checks what their specs hold. Kinds of a name in more than one project may hold any of what they say.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h2 id="the-server">The server</h2>
+<h3 id="get-apihealth"><code>GET /api/health</code></h3>
+<p>Public, so it says nothing beyond whether requests can be served.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<h3 id="get-apilicense"><code>GET /api/license</code></h3>
+<p>Says what this server is licensed for.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="put-apilicense"><code>PUT /api/license</code></h3>
+<p>Adds a license, or with none, takes it away. Only the owner may, as it is a matter of who pays for the server.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>license</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="delete-apilicense"><code>DELETE /api/license</code></h3>
+<p>Adds a license, or with none, takes it away. Only the owner may, as it is a matter of who pays for the server.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>license</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-apimetrics"><code>GET /api/metrics</code></h3>
+<p>Answers in Prometheus’s text format, read from the database as it is asked. Each caller sees the projects they can see, so a scraper signs in with a token of an account, such as a service account, given the viewer role in the projects to watch. The server’s own, workers and the database, are for org admins.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apiopenapijson"><code>GET /api/openapi.json</code></h3>
+<p>The API described as OpenAPI 3.1: every route, who may call it, and what it reads.</p>
+<p><em>Anyone: no sign-in.</em></p>
+<h3 id="get-apiserver"><code>GET /api/server</code></h3>
+<p>Lists the server you may see.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<h3 id="get-apisettings"><code>GET /api/settings</code></h3>
+<p>Lists the settings you may see.</p>
+<p><em>A server admin.</em></p>
+<h3 id="put-apisettingskey"><code>PUT /api/settings/{key}</code></h3>
+<p>Changes one of the server’s settings, such as how long output is kept.</p>
+<p><em>A server admin.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td>integer or null</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-apiterminal"><code>POST /api/terminal</code></h3>
+<p>Runs a line of rune’s commands for the control plane’s terminal and streams what it prints. Each call it makes to the API goes through this server’s own handler, carrying the caller’s cookie or token, so it is allowed, refused and recorded exactly as if they had made it.</p>
+<p><em>Anyone signed in. What it shows or changes is limited to what they may see or do.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>line</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div><nav class="pager" aria-label="Previous and next" data-astro-cid-ccykbmgk><a href="/get-rune/docs/command-line" class="prev" data-astro-cid-ccykbmgk><span data-astro-cid-ccykbmgk>Previous</span>The command line</a></nav></article><nav class="toc" aria-label="On this page" data-astro-cid-ccykbmgk><p class="eyebrow !text-[var(--fg-muted)]" data-astro-cid-ccykbmgk>On this page</p><ul class="mt-4" data-astro-cid-ccykbmgk><li data-astro-cid-ccykbmgk><a href="#signing-in" data-toc="signing-in" data-astro-cid-ccykbmgk>Signing in</a></li><li data-astro-cid-ccykbmgk><a href="#you" data-toc="you" data-astro-cid-ccykbmgk>You</a></li><li data-astro-cid-ccykbmgk><a href="#projects-and-people" data-toc="projects-and-people" data-astro-cid-ccykbmgk>Projects and people</a></li><li data-astro-cid-ccykbmgk><a href="#tasks" data-toc="tasks" data-astro-cid-ccykbmgk>Tasks</a></li><li data-astro-cid-ccykbmgk><a href="#workflows" data-toc="workflows" data-astro-cid-ccykbmgk>Workflows</a></li><li data-astro-cid-ccykbmgk><a href="#runs" data-toc="runs" data-astro-cid-ccykbmgk>Runs</a></li><li data-astro-cid-ccykbmgk><a href="#actions" data-toc="actions" data-astro-cid-ccykbmgk>Actions</a></li><li data-astro-cid-ccykbmgk><a href="#kinds-and-resources" data-toc="kinds-and-resources" data-astro-cid-ccykbmgk>Kinds and resources</a></li><li data-astro-cid-ccykbmgk><a href="#environments-and-variables" data-toc="environments-and-variables" data-astro-cid-ccykbmgk>Environments and variables</a></li><li data-astro-cid-ccykbmgk><a href="#dashboards" data-toc="dashboards" data-astro-cid-ccykbmgk>Dashboards</a></li><li data-astro-cid-ccykbmgk><a href="#schedules-and-triggers" data-toc="schedules-and-triggers" data-astro-cid-ccykbmgk>Schedules and triggers</a></li><li data-astro-cid-ccykbmgk><a href="#workers-and-pools" data-toc="workers-and-pools" data-astro-cid-ccykbmgk>Workers and pools</a></li><li data-astro-cid-ccykbmgk><a href="#events-and-alerts" data-toc="events-and-alerts" data-astro-cid-ccykbmgk>Events and alerts</a></li><li data-astro-cid-ccykbmgk><a href="#import-export-and-git" data-toc="import-export-and-git" data-astro-cid-ccykbmgk>Import, export and git</a></li><li data-astro-cid-ccykbmgk><a href="#the-server" data-toc="the-server" data-astro-cid-ccykbmgk>The server</a></li></ul></nav></div><script type="module">var e=`Copy`;for(let t of document.querySelectorAll(`[data-copyable] pre, .prose pre`)){if((t.parentElement?.matches(`[data-copyable]`)?t.parentElement:t)===t){let e=document.createElement(`div`);e.className=`copy-wrap`,t.replaceWith(e),e.append(t)}let n=document.createElement(`button`);n.type=`button`,n.className=`copy-btn`,n.textContent=e,n.addEventListener(`click`,async()=>{await navigator.clipboard.writeText(t.innerText.replace(/\n$/,``)),n.textContent=`Copied`,n.classList.add(`done`),setTimeout(()=>{n.textContent=e,n.classList.remove(`done`)},1600)}),t.parentElement.append(n)}</script></main><footer class="footer" data-astro-cid-jo6i4kqk><div class="shell grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]" data-astro-cid-jo6i4kqk><div data-astro-cid-jo6i4kqk><a href="/get-rune/" class="inline-flex items-center gap-3 text-[var(--accent)]" aria-label="rune home" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter" class="w-9 h-9" aria-hidden="true"><path d="M7 7L12 2L22 12L12 22L2 12Z" pathLength="1"></path><path d="M12 2V22" pathLength="1"></path><path d="M6 8L18 8" pathLength="1"></path><path d="M6 16L18 16" pathLength="1"></path></svg><span class="font-bold tracking-[0.3em] text-sm text-[var(--fg)]" data-astro-cid-jo6i4kqk>RUNE</span></a><p class="mt-5 max-w-xs text-sm leading-relaxed text-[var(--fg-muted)]" data-astro-cid-jo6i4kqk>Ops without the ceremony. Self-hosted tasks, workflows, approvals and dashboards across your machines, from one UI or the command line.</p><p class="mt-6 font-mono text-xs text-[var(--fg-muted)]" data-astro-cid-jo6i4kqk>not released yet · free to use · Linux, amd64 &amp; arm64</p></div><div data-astro-cid-jo6i4kqk><p class="eyebrow !text-[var(--fg-muted)]" data-astro-cid-jo6i4kqk>Product</p><ul class="mt-4 grid gap-2.5 text-sm" data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="/get-rune/features" class="hover:text-[var(--accent)] transition-colors" data-astro-cid-jo6i4kqk>Features</a></li><li data-astro-cid-jo6i4kqk><a href="/get-rune/why" class="hover:text-[var(--accent)] transition-colors" data-astro-cid-jo6i4kqk>Why rune</a></li><li data-astro-cid-jo6i4kqk><a href="/get-rune/editions" class="hover:text-[var(--accent)] transition-colors" data-astro-cid-jo6i4kqk>Editions</a></li><li data-astro-cid-jo6i4kqk><a href="/get-rune/#tour" class="hover:text-[var(--accent)] transition-colors" data-astro-cid-jo6i4kqk>Tour</a></li></ul></div><div data-astro-cid-jo6i4kqk><p class="eyebrow !text-[var(--fg-muted)]" data-astro-cid-jo6i4kqk>Get started</p><ul class="mt-4 grid gap-2.5 text-sm" data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="/get-rune/docs/install" class="hover:text-[var(--accent)] transition-colors" data-astro-cid-jo6i4kqk>Install the server</a></li><li data-astro-cid-jo6i4kqk><a href="/get-rune/docs/agents" class="hover:text-[var(--accent)] transition-colors" data-astro-cid-jo6i4kqk>Connect a worker</a></li><li data-astro-cid-jo6i4kqk><a href="/get-rune/docs/first-task" class="hover:text-[var(--accent)] transition-colors" data-astro-cid-jo6i4kqk>Your first task</a></li><li data-astro-cid-jo6i4kqk><a href="/get-rune/docs/repositories" class="hover:text-[var(--accent)] transition-colors" data-astro-cid-jo6i4kqk>Repositories</a></li></ul></div><div data-astro-cid-jo6i4kqk><p class="eyebrow !text-[var(--fg-muted)]" data-astro-cid-jo6i4kqk>Releases</p><ul class="mt-4 grid gap-2.5 text-sm" data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="https://github.com/getrune/get-rune" class="hover:text-[var(--accent)] transition-colors" data-astro-cid-jo6i4kqk>Follow on GitHub</a></li><li data-astro-cid-jo6i4kqk><a href="https://github.com/getrune/get-rune/blob/main/LICENSE" class="hover:text-[var(--accent)] transition-colors" data-astro-cid-jo6i4kqk>Rune license</a></li><li data-astro-cid-jo6i4kqk><a href="https://github.com/getrune/get-rune/issues" class="hover:text-[var(--accent)] transition-colors" data-astro-cid-jo6i4kqk>Issues and questions</a></li><li data-astro-cid-jo6i4kqk><a href="/get-rune/docs/workflows" class="hover:text-[var(--accent)] transition-colors" data-astro-cid-jo6i4kqk>Workflows and schedules</a></li></ul></div></div><div class="shell mt-16 pt-6 border-t border-[var(--line)] flex flex-wrap justify-between gap-4 text-xs text-[var(--fg-muted)] font-mono" data-astro-cid-jo6i4kqk><span data-astro-cid-jo6i4kqk>One server. No seats. No meters.</span><span data-astro-cid-jo6i4kqk>Made to be opened.</span></div></footer><dialog id="install-dialog" class="install" aria-labelledby="install-title" data-astro-cid-gpq4togn><div class="head" data-astro-cid-gpq4togn><div data-astro-cid-gpq4togn><p class="eyebrow" data-astro-cid-gpq4togn>Quick start</p><h2 id="install-title" data-astro-cid-gpq4togn>Up and running in three steps.</h2><p class="need" data-astro-cid-gpq4togn>rune is not released yet, so these steps work from its first release. You need a Linux machine with Docker, and a domain that points at it, or <code data-astro-cid-gpq4togn>localhost</code> to try it out.</p></div><button type="button" class="close" aria-label="Close" data-close data-astro-cid-gpq4togn><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-gpq4togn><path d="M6 6l12 12M18 6L6 18" data-astro-cid-gpq4togn></path></svg></button></div><ol class="steps" data-astro-cid-gpq4togn><li data-astro-cid-gpq4togn><h3 data-astro-cid-gpq4togn>Start the server</h3><p data-astro-cid-gpq4togn>The installer asks for the domain, writes the secrets to <code data-astro-cid-gpq4togn>/opt/rune/.env</code>, and starts rune with Postgres and Caddy, which gets the HTTPS certificate. Run it again to upgrade.</p><div class="code" data-copyable data-astro-cid-gpu6mraz><div class="title" data-astro-cid-gpu6mraz>on your server</div><pre class="astro-code astro-code-themes rune-light rune-dark" style="--shiki-light:#251d18;--shiki-dark:#ebe6e0;--shiki-light-bg:#f1ede6;--shiki-dark-bg:#141210; overflow-x: auto;" tabindex="0" data-astro-cid-gpu6mraz data-language="bash"><code><span class="line"><span style="--shiki-light:#C2560C;--shiki-dark:#F08A3E">curl</span><span style="--shiki-light:#97700F;--shiki-dark:#E0B84A"> -fsSL</span><span style="--shiki-light:#23716A;--shiki-dark:#5FB8AD"> https://github.com/getrune/get-rune/releases/latest/download/install.sh</span><span style="--shiki-light:#7B6E64;--shiki-dark:#9C9188"> |</span><span style="--shiki-light:#C2560C;--shiki-dark:#F08A3E"> sudo</span><span style="--shiki-light:#23716A;--shiki-dark:#5FB8AD"> bash</span></span></code></pre></div></li><li data-astro-cid-gpq4togn><h3 data-astro-cid-gpq4togn>Create the first account</h3><p data-astro-cid-gpq4togn>Open the link the installer prints to make the owner account. It works once. To find it again:</p><div class="code" data-copyable data-astro-cid-gpu6mraz><pre class="astro-code astro-code-themes rune-light rune-dark" style="--shiki-light:#251d18;--shiki-dark:#ebe6e0;--shiki-light-bg:#f1ede6;--shiki-dark-bg:#141210; overflow-x: auto;" tabindex="0" data-astro-cid-gpu6mraz data-language="bash"><code><span class="line"><span style="--shiki-light:#C2560C;--shiki-dark:#F08A3E">cd</span><span style="--shiki-light:#23716A;--shiki-dark:#5FB8AD"> /opt/rune</span><span style="--shiki-light:#7B6E64;--shiki-dark:#9C9188"> &#x26;&#x26;</span><span style="--shiki-light:#C2560C;--shiki-dark:#F08A3E"> docker</span><span style="--shiki-light:#23716A;--shiki-dark:#5FB8AD"> compose</span><span style="--shiki-light:#23716A;--shiki-dark:#5FB8AD"> logs</span><span style="--shiki-light:#23716A;--shiki-dark:#5FB8AD"> rune</span></span></code></pre></div></li><li data-astro-cid-gpq4togn><h3 data-astro-cid-gpq4togn>Connect a worker</h3><p data-astro-cid-gpq4togn>In <strong data-astro-cid-gpq4togn>Workers</strong>, choose <strong data-astro-cid-gpq4togn>Add worker</strong> and run the line it gives you on the machine.</p><div class="code" data-copyable data-astro-cid-gpu6mraz><pre class="astro-code astro-code-themes rune-light rune-dark" style="--shiki-light:#251d18;--shiki-dark:#ebe6e0;--shiki-light-bg:#f1ede6;--shiki-dark-bg:#141210; overflow-x: auto;" tabindex="0" data-astro-cid-gpu6mraz data-language="bash"><code><span class="line"><span style="--shiki-light:#C2560C;--shiki-dark:#F08A3E">curl</span><span style="--shiki-light:#97700F;--shiki-dark:#E0B84A"> -fsSL</span><span style="--shiki-light:#23716A;--shiki-dark:#5FB8AD"> https://rune.example.com/api/agent/install.sh</span><span style="--shiki-light:#7B6E64;--shiki-dark:#9C9188"> |</span><span style="--shiki-light:#C2560C;--shiki-dark:#F08A3E"> sh</span><span style="--shiki-light:#97700F;--shiki-dark:#E0B84A"> -s</span><span style="--shiki-light:#97700F;--shiki-dark:#E0B84A"> --</span><span style="--shiki-light:#97700F;--shiki-dark:#E0B84A"> --token</span><span style="--shiki-light:#23716A;--shiki-dark:#5FB8AD"> TOKEN</span></span></code></pre></div></li></ol><div class="foot" data-astro-cid-gpq4togn><a href="/get-rune/docs/install" class="btn btn-primary" data-astro-cid-gpq4togn>Full install guide <span aria-hidden="true" data-astro-cid-gpq4togn>→</span></a><a href="/get-rune/docs/install#by-hand" class="alt" data-astro-cid-gpq4togn>Rather do it by hand?</a></div></dialog><script type="module">var e=document.getElementById(`install-dialog`);document.addEventListener(`click`,t=>{let n=t.target.closest?.(`a[data-install]`);!n||t.button!==0||t.metaKey||t.ctrlKey||t.shiftKey||t.altKey||(t.preventDefault(),n.closest(`details`)?.removeAttribute(`open`),e.showModal())}),e.addEventListener(`click`,t=>{(t.target===e||t.target.closest(`[data-close]`))&&e.close()});</script><script type="module">var e=document.querySelectorAll(`[data-reveal]`),t=new IntersectionObserver(e=>{for(let n of e)n.isIntersecting&&(n.target.classList.add(`is-in`),t.unobserve(n.target))},{rootMargin:`0px 0px -8% 0px`});e.forEach(e=>t.observe(e));</script></body></html><script type="module">var e=new Map([...document.querySelectorAll(`[data-toc]`)].map(e=>[e.dataset.toc,e])),t=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&(e.forEach(e=>e.classList.remove(`on`)),e.get(n.target.id)?.classList.add(`on`))},{rootMargin:`-15% 0px -70% 0px`});e.forEach((e,n)=>{let r=document.getElementById(n);r&&t.observe(r)});var n=[...document.querySelectorAll(`.lang-tabs[data-labels]`)],r=e=>{for(let t of n){let n=[...t.querySelectorAll(`:scope > .lang-bar > button`)];n.some(t=>t.textContent===e)&&n.forEach(n=>{let r=n.textContent===e;n.setAttribute(`aria-selected`,String(r)),n.tabIndex=r?0:-1,t.querySelector(`#${n.getAttribute(`aria-controls`)}`).hidden=!r})}};n.forEach((e,t)=>{let n=e.dataset.labels.split(`,`).map(e=>e.trim()),i=[...e.children],a=document.createElement(`div`);a.className=`lang-bar`,a.setAttribute(`role`,`tablist`),i.forEach((e,i)=>{let o=document.createElement(`div`);o.id=`lang-${t}-${i}`,o.setAttribute(`role`,`tabpanel`),e.replaceWith(o),o.append(e);let s=document.createElement(`button`);s.type=`button`,s.setAttribute(`role`,`tab`),s.setAttribute(`aria-controls`,o.id),s.textContent=n[i]??`Example ${i+1}`,s.addEventListener(`click`,()=>{localStorage.setItem(`docs-lang`,s.textContent),r(s.textContent)}),s.addEventListener(`keydown`,e=>{let t=e.key===`ArrowRight`?1:e.key===`ArrowLeft`?-1:0;if(!t)return;let n=[...a.children],r=n[(n.indexOf(s)+t+n.length)%n.length];r.click(),r.focus()}),a.append(s)}),e.prepend(a)});for(let e of n)r(e.dataset.labels.split(`,`)[0].trim());var i=localStorage.getItem(`docs-lang`);i&&r(i);</script>
